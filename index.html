@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qimithi Muhammad Qasim — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --cream: #F5F0E8; --dark: #1A1A1A; --accent: #C8955A; --accent2: #7B9E8A; --muted: #6B6560; --border: #E0D8CC; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--dark); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; background: rgba(245,240,232,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--dark); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 6rem; }
+  .hero-tag { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s forwards 0.2s; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 4.5vw, 4.5rem); line-height: 1.05; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 1rem; line-height: 1.8; color: var(--muted); max-width: 460px; margin-bottom: 3rem; opacity: 0; animation: fadeUp 0.8s forwards 0.6s; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s forwards 0.8s; }
+  .btn { padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
+  .btn-primary { background: var(--dark); color: var(--cream); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline { background: transparent; color: var(--dark); border: 1px solid var(--dark); }
+  .btn-outline:hover { background: var(--dark); color: var(--cream); }
+
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--dark); }
+  .hero-visual { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .hero-circle { width: 380px; height: 380px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); opacity: 0.12; position: absolute; }
+  .hero-initials { font-family: 'Playfair Display', serif; font-size: 9rem; color: rgba(255,255,255,0.06); letter-spacing: -0.05em; position: absolute; }
+  .hero-roles { position: absolute; bottom: 3rem; left: 3rem; right: 3rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .role-item { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.45); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; animation: fadeLeft 0.6s forwards; }
+  .role-item:nth-child(1) { animation-delay: 1s; }
+  .role-item:nth-child(2) { animation-delay: 1.2s; }
+  .role-item:nth-child(3) { animation-delay: 1.4s; }
+  .role-item:nth-child(4) { animation-delay: 1.6s; }
+  .role-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  section { padding: 7rem 6rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 4rem; }
+
+  .about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.5rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-box { padding: 1.75rem; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .stat-box::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--dark); margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card { padding: 2.2rem; border: 1px solid var(--border); background: white; transition: all 0.3s; position: relative; overflow: hidden; }
+  .skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.07); }
+  .skill-card:hover::after { transform: scaleX(1); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .skill-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.8rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag { padding: 0.25rem 0.7rem; background: var(--cream); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--border); }
+
+  .experience { background: white; }
+  .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+  .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-date { font-size: 0.78rem; color: var(--muted); line-height: 1.8; padding-top: 0.2rem; }
+  .exp-company { font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .exp-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 0.88rem; line-height: 1.7; color: var(--muted); padding-left: 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card { padding: 2.5rem; background: white; border: 1px solid var(--border); transition: all 0.3s; }
+  .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: var(--dark); color: white; border-color: var(--dark); }
+  .project-card.featured .project-category { color: var(--accent); }
+  .project-card.featured .project-title { color: white; }
+  .project-card.featured .project-desc { color: rgba(255,255,255,0.55); }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .project-category { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; line-height: 1.3; }
+  .project-desc { font-size: 0.88rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem; }
+  .project-link { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.3s; }
+  .project-link:hover { gap: 1rem; }
+  .project-visual { height: 180px; background: rgba(200,149,90,0.1); display: flex; align-items: center; justify-content: center; font-size: 4rem; opacity: 0.6; }
+
+  .contact { background: white; }
+  .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-label, .contact-inner .section-title { text-align: center; }
+  .contact-inner p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); margin-bottom: 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.5rem; border: 1px solid var(--border); text-decoration: none; color: var(--dark); font-size: 0.82rem; transition: all 0.3s; background: var(--cream); }
+  .contact-link:hover { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+  footer { padding: 2rem 6rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 0.45; transform: translateX(0); } }
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .about-grid, .exp-item { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Qimithi Muhammad Qasim</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Open to opportunities · Karachi, Pakistan</p>
+    <h1 class="hero-title">Data. <em>Community.</em> Strategy.</h1>
+    <p class="hero-desc">Computer Science graduate (First Class Honours) turning raw data into clear stories and building digital communities that connect. Blending cybersecurity roots with social media analytics and data engineering.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-circle"></div>
+      <div class="hero-initials">QQ</div>
+      <div class="hero-roles">
+        <div class="role-item"><span class="role-dot"></span>Community Executive</div>
+        <div class="role-item"><span class="role-dot"></span>Social Media Analyst</div>
+        <div class="role-item"><span class="role-dot"></span>Data Engineering Student</div>
+        <div class="role-item"><span class="role-dot"></span>Frontend Developer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">Where technical depth<br>meets digital strategy</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a Computer Science graduate (Major: Security) from the University of Hertfordshire, currently working as a Community Executive at Brainchild Communications, managing digital presence for major brands including Pakistan Idol, Zong, and Highnoon Pharmaceuticals.</p>
+      <p>My work sits at the crossroads of human behaviour and data — finding patterns behind what makes content resonate and communities thrive. I actively leverage Generative AI and prompt engineering to enhance digital marketing strategy and execution.</p>
+      <p>Currently deepening my expertise in data engineering through Techmazone's Applied Data Engineering programme, building skills in PySpark, Delta Lake, and Databricks.</p>
+      <a href="mailto:qqbaloch124@gmail.com" class="btn btn-primary" style="margin-top:1rem;">Let's Connect</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Major brands managed: Pakistan Idol, Zong, Highnoon</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Projects built across data, security & web development</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1st</div>
+        <div class="stat-label">Class Honours — University of Hertfordshire</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Languages: English, Urdu, Arabic, Balochi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Skills & expertise</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Social Media & Analytics</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Tracking performance metrics, audience behaviour and content strategy. Producing weekly/monthly analytics reports covering engagement, reach, impressions and demographics.</p>
+      <div class="skill-tags"><span class="tag">Social Media Analytics</span><span class="tag">Content Strategy</span><span class="tag">Campaign Analysis</span><span class="tag">KPI Reporting</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">Data Engineering</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Building ETL pipelines, data warehouses, and analytics infrastructure. Experienced with Medallion Architecture and real-time anomaly detection systems.</p>
+      <div class="skill-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag">Kafka</span><span class="tag">Delta Lake</span><span class="tag">Databricks</span><span class="tag">Power BI</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Frontend Development</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Building responsive, accessible websites for clients. Manages the full project lifecycle from briefing and design through to deployment.</p>
+      <div class="skill-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-title">AI & Generative Tools</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Leveraging Generative AI and prompt engineering to enhance productivity, digital strategy, and content creation workflows.</p>
+      <div class="skill-tags"><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">AI for Productivity</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-title">Cybersecurity</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Academic background in security with hands-on experience in digital forensics, ethical hacking, and cybersecurity research.</p>
+      <div class="skill-tags"><span class="tag">Digital Forensics</span><span class="tag">Ethical Hacking</span><span class="tag">Active Directory</span><span class="tag">Autopsy</span></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Community Management</div>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Managing community engagement, content calendars and brand voice across platforms. Translating competitor insights into actionable recommendations.</p>
+      <div class="skill-tags"><span class="tag">Community Strategy</span><span class="tag">Brand Voice</span><span class="tag">Engagement</span><span class="tag">Content Calendars</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="reveal">
+    <p class="section-label">Where I've Worked</p>
+    <h2 class="section-title">Work experience</h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-date">Feb 2026 — Present<br><br>Brainchild Communications<br>Pvt. Ltd (Activ8)<br>Karachi</div>
+      <div>
+        <p class="exp-company">Creative Agency</p>
+        <h3 class="exp-title">Community Executive</h3>
+        <ul class="exp-bullets">
+          <li>Manage social media strategy and performance analytics for Pakistan Idol, Zong, and Highnoon Pharmaceuticals</li>
+          <li>Authored yearly social media strategy reports defining data-driven growth objectives and platform-specific initiatives</li>
+          <li>Produce weekly and monthly analytics reports covering engagement, reach, impressions, and audience demographics</li>
+          <li>Evaluate campaign performance against KPIs, identifying gaps and recommending optimisations to improve social media ROI</li>
+          <li>Monitor competitor activity and translate insights into actionable strategic recommendations for clients</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Aug 2025 — Feb 2026<br><br>Brainchild Communications<br>Pvt. Ltd (Activ8)<br>Karachi</div>
+      <div>
+        <p class="exp-company">Creative Agency</p>
+        <h3 class="exp-title">Project Trainee</h3>
+        <ul class="exp-bullets">
+          <li>Supported social media and analytics operations for brands across multiple platforms</li>
+          <li>Managed community engagement, content calendars, and content creation ensuring consistent brand voice</li>
+          <li>Compiled weekly and monthly analytics reports tracking engagement, reach, and audience demographics</li>
+          <li>Analysed competitor trends and campaign performance to support data-backed client recommendations</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">2023 — Present<br><br>Self-Employed</div>
+      <div>
+        <p class="exp-company">Freelance</p>
+        <h3 class="exp-title">Frontend Developer</h3>
+        <ul class="exp-bullets">
+          <li>Built and delivered responsive websites for clients using HTML, CSS, and JavaScript</li>
+          <li>Designed clean, user-friendly interfaces focused on performance, accessibility, and cross-browser compatibility</li>
+          <li>Managed full project lifecycle independently — client briefing, design, development, and on-time delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Selected projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card featured reveal">
+      <div>
+        <p class="project-category">AI & Development</p>
+        <h3 class="project-title">QQ Chatbot — Live AI Assistant</h3>
+        <p class="project-desc">Built and deployed a fully working AI chatbot from scratch using Python, Streamlit and Groq's API. Hosted live — anyone with the link can use it. Built end-to-end including GitHub deployment pipeline.</p>
+        <a href="https://qq-chatbot.streamlit.app" class="project-link" target="_blank">View Live →</a>
+      </div>
+      <div class="project-visual">🤖</div>
+    </div>
+    <div class="project-card reveal">
+      <p class="project-category">Machine Learning · Final Year Project</p>
+      <h3 class="project-title">SMS Scam Detector</h3>
+      <p class="project-desc">NLP/ML system to classify and flag fraudulent SMS messages in real time using Python. Built as final year project at University of Hertfordshire.</p>
+      <a href="#contact" class="project-link">Learn More →</a>
+    </div>
+    <div class="project-card reveal">
+      <p class="project-category">Data Engineering · Databricks</p>
+      <h3 class="project-title">Medallion Architecture Pipeline</h3>
+      <p class="project-desc">Designed and implemented a Bronze/Silver/Gold layered data architecture using Databricks, Delta Lake, PySpark and SQL — part of Techmazone Data Engineering Programme.</p>
+      <a href="#contact" class="project-link">Learn More →</a>
+    </div>
+    <div class="project-card reveal">
+      <p class="project-category">Data Engineering · Real-time</p>
+      <h3 class="project-title">Fraud Detection System</h3>
+      <p class="project-desc">Real-time anomaly detection pipeline using PySpark and Kafka to identify suspicious financial transactions at scale.</p>
+      <a href="#contact" class="project-link">Learn More →</a>
+    </div>
+    <div class="project-card reveal">
+      <p class="project-category">Business Intelligence</p>
+      <h3 class="project-title">Metro Retail Store Dashboard</h3>
+      <p class="project-desc">Interactive Power BI dashboard visualising retail sales, inventory, and performance KPIs for Metro Retail Store.</p>
+      <a href="#contact" class="project-link">Learn More →</a>
+    </div>
+    <div class="project-card reveal">
+      <p class="project-category">Cybersecurity Research</p>
+      <h3 class="project-title">Remote Working Security Research</h3>
+      <p class="project-desc">Conducted research on cybersecurity risks in remote work environments and proposed evidence-based mitigation strategies.</p>
+      <a href="#contact" class="project-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's work<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--accent)">together</em></h2>
+    <p>Whether you have a project in mind, want to discuss data strategy or community management, or just want to connect — my inbox is always open.</p>
+    <div class="contact-links">
+      <a href="mailto:qqbaloch124@gmail.com" class="contact-link">✉️ qqbaloch124@gmail.com</a>
+      <a href="https://github.com/qimithibaloch124" class="contact-link" target="_blank">🐙 GitHub</a>
+      <a href="tel:+923365311113" class="contact-link">📞 +92 336 5311113</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Qimithi Muhammad Qasim</span>
+  <span>Community Executive · Data Engineer · Frontend Developer · Karachi</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
